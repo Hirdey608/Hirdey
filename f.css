@@ -1,0 +1,23 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --grid-bg-color: #f6f6f9;
+  --grid-item-bg-color: #fff;
+}
+[data-theme="dark"], .dark-mode {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --grid-bg-color: #1a1a1a;
+  --grid-item-bg-color: #2a2a2a;
+}
+
+.dashboard { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; background: var(--bg-color); color: var(--text-color); }
+.sidebar { grid-area: sidebar; padding: 1rem; background: var(--grid-item-bg-color); }
+.content { grid-area: content; padding: 1rem; }
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; background: var(--grid-bg-color); }
+.card { background: var(--grid-item-bg-color); padding: 1rem; border-radius: 8px; }
+
+/* Add responsiveness */
+@media (max-width: 768px) {
+  .dashboard { grid-template-columns: 1fr; grid-template-areas: "sidebar" "content"; }
+}
